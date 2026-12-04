@@ -69,10 +69,10 @@ pub fn draw_centered_text(
 /// (noise in the range +/-25). This breaks up the flatness of the solid
 /// gradient fill and gives the output a slightly organic texture.
 pub fn apply_noise(img: &mut RgbaImage) {
-    use rand::Rng;
-    let mut rng = rand::thread_rng();
+    use rand::RngExt;
+    let mut rng = rand::rng();
     for pixel in img.pixels_mut() {
-        let n: f32 = rng.gen_range(-25.0..25.0);
+        let n: f32 = rng.random_range(-25.0..25.0);
         pixel[0] = (pixel[0] as f32 * 0.9 + (pixel[0] as f32 + n).clamp(0.0, 255.0) * 0.1) as u8;
         pixel[1] = (pixel[1] as f32 * 0.9 + (pixel[1] as f32 + n).clamp(0.0, 255.0) * 0.1) as u8;
         pixel[2] = (pixel[2] as f32 * 0.9 + (pixel[2] as f32 + n).clamp(0.0, 255.0) * 0.1) as u8;
