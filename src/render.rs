@@ -2,8 +2,6 @@ use ab_glyph::{FontRef, PxScale};
 use image::{Rgba, RgbaImage};
 use imageproc::drawing::{draw_text_mut, text_size};
 
-/// Binary-search the largest font size that fits within the given bounds.
-///
 /// Brute-force linear scan from 1px upward — fine for a one-off generation
 /// tool where startup latency is dominated by IO.
 pub fn get_max_font_size(text: &str, font: &FontRef, max_width: u32, max_height: u32) -> f32 {
