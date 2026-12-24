@@ -58,14 +58,12 @@ pub fn create_gradient(hour: u32, width: u32, height: u32, sky_colours: &HashMap
     let mono_val = avg as u8;
     let mono_colour = Rgba([mono_val, mono_val, mono_val, 255]);
 
-    // ── Solid fill: upper region ──────────────────────────────────────
     for y in 0..main_height {
         for x in 0..width {
             img.put_pixel(x, y, colour);
         }
     }
 
-    // ── Gradient fade: lower region ───────────────────────────────────
     for y in 0..gradient_height {
         let t = y as f32 / gradient_height as f32;
         let color1 = LinSrgb::new(colour[0] as f32 / 255.0, colour[1] as f32 / 255.0, colour[2] as f32 / 255.0);
